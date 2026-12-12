@@ -12,7 +12,7 @@ Brand rule (decided 2026-12-06): XbotGo is named only as "works with …", alway
 
 ## English (en-US, default)
 
-**App name** (max 30): `Matchday Camera – sports stream`
+**App name** (max 30): `Matchday Camera: sports stream`
 
 **Short description** (max 80):
 `Stream and record sports with your phone, XbotGo Chameleon or XbotGo Falcon.`
@@ -102,7 +102,7 @@ Note: the app itself is English only (decided 2026-12-06).
 |---|---|---|
 | App icon | 512×512 PNG, 32-bit | `docs/icon.png` (512 px; the user's falcon-with-chameleon-tail artwork) – rights to be confirmed by the user |
 | Feature graphic | 1024×500 PNG/JPG | `docs/play/feature-graphic.png` (no third-party names or marks) |
-| Phone screenshots | 2–8, 16:9 landscape | `docs/*.png` (Falcon live, score, aim/highlights, start, phone camera); SSID/id placeholders, picture blurred where needed |
+| Phone screenshots | 2–8, 16:9 landscape, no alpha, long side at most 2× the short side | `docs/play/screenshots/*.png` (1920×1080: Falcon live, score, aim/highlights, phone camera, start); SSID/id placeholders, picture blurred where needed |
 | 7"/10" tablet screenshots | optional | from the tablet emulator (landscape) |
 
 Screenshots must not show a real Falcon id, home SSID, LAN address or stream key.

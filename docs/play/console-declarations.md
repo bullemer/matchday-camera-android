@@ -60,7 +60,7 @@ hotspot (and BLE scan on Android 8–11).
 | connectedDevice | Forwarding the stream of a connected XbotGo Falcon camera (Wi-Fi) while the screen is off | Falcon screen → Sent by: This phone → Go live | Falcon connected, go live, Home, notification, back, stop |
 | dataSync | Uploading finished recording pieces to the user's own cloud bucket (WorkManager long-running) | Cloud recording on → record → upload continues after leaving the app | record 1 min, stop, Home, "Uploading …" notification until done |
 
-Videos: record with `adb shell screenrecord` on the S25U, ≤ 30 s each, upload unlisted to
+Videos: recorded 2026-12-12 on the S25U with 1.0.0 (kept outside the repo; camera and microphone share one clip; private notifications, picture, SSID and Falcon id blurred). Upload unlisted to
 YouTube, paste the links. No stream keys, SSIDs or Falcon ids visible.
 
 ## Other
