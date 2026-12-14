@@ -64,7 +64,8 @@ internal class DashboardSync(private val a: MainActivity) {
                 // While gliding report where the zoom is going, not where it happens to be.
                 val z = cam?.let { (a.zoom.goal ?: it.getZoom()).let { g -> if (range != null) g.coerceIn(range.lower, range.upper) else g } }
                 CameraLink.Snapshot(z, range?.lower, range?.upper, role.key, a.camera.remoteZoomAllowed(), changedSettings(),
-                    if (controlEnabled()) controlState() else null)
+                    if (controlEnabled()) controlState() else null,
+                    if (role == CamMode.GIMBAL) chameleon.gimbal.mountId else null)
             },
             onAction = { action ->
                 if (controlEnabled() && linkTarget() == t) runDashboardAction(action)

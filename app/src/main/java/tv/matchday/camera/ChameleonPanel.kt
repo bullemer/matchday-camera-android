@@ -78,6 +78,17 @@ internal class ChameleonPanel(private val a: MainActivity) : GimbalBle.Listener 
 
     fun setupButtons() {
         btnGimbal.setOnClickListener { toggleGimbal() }
+        btnGimbal.setOnLongClickListener {
+            val id = gimbal.mountId ?: return@setOnLongClickListener false
+            android.app.AlertDialog.Builder(a)
+                .setTitle("Forget Chameleon ${id.take(8)}?")
+                .setMessage("Release the rig in Control Center before switching mounts.")
+                .setPositiveButton("Forget") { _, _ ->
+                    toast(if (gimbal.forgetMount()) "Choose a mount on next connect" else "Disconnect the gimbal first")
+                }
+                .setNegativeButton("Cancel", null).show()
+            true
+        }
         btnTrack.setOnClickListener { toggleTracking() }
         aimLabel = a.findViewById(R.id.aimLabel)
         tilt.target = prefs.getFloat("tilt", Float.NaN).takeUnless { it.isNaN() }

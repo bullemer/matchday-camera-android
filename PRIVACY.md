@@ -1,6 +1,6 @@
 # Matchday Camera – Privacy policy
 
-*Last updated: 6 December 2026*
+*Last updated: 14 December 2026*
 
 Matchday Camera is an Android app that streams and records sports video from the phone's camera, an
 XbotGo Chameleon gimbal or an XbotGo Falcon camera. It is published by
@@ -11,8 +11,9 @@ E-mail: contact@navisense.de
 ## Short version
 
 **Matchday Camera does not collect any personal data. Nothing you do in the app is sent to us.** The
-app has no account, no analytics, no advertising and no crash service. Everything the app stores
-stays on your phone, and video only goes where you send it.
+app has no account, no analytics, no advertising and no crash service. Video only goes where
+you send it. When linked to your Control Center, the app also sends camera status and device
+identifiers to that destination.
 
 ## What the app uses and why
 
@@ -20,7 +21,7 @@ stays on your phone, and video only goes where you send it.
 |---|---|---|
 | Camera | Filming with the phone camera (Chameleon and phone camera screens) | Only as the stream or recording you start, to the destination you choose |
 | Microphone | Sound for the stream or recording, if you choose the phone's microphone | Same as above |
-| Bluetooth | Controlling the XbotGo Chameleon gimbal; finding a Falcon nearby when it is not on your network | No. Bluetooth talks only to the gimbal or camera |
+| Bluetooth | Controlling the XbotGo Chameleon gimbal; finding a Falcon nearby when it is not on your network | The linked Control Center receives a derived ID for the selected Chameleon. The raw Bluetooth address stays local |
 | Location (approximate and precise) | Android only shows an app the name of the Wi-Fi network (SSID) when it has location access. Matchday Camera reads the network name to recognise the Falcon's own hotspot. On Android 8–11 Bluetooth scanning also needs it | **No.** The app never reads or stores your location |
 | Wi-Fi and network state, change Wi-Fi | Finding the Falcon on your network and joining its hotspot | Only to the Falcon on your local network |
 | Notifications | Showing that a stream is running and warnings such as an overheating Falcon | No |
@@ -39,6 +40,15 @@ Only to the destinations you set up yourself:
 
 The data you send there is governed by the privacy terms of that service, not by Navisense.
 Navisense never receives your video.
+
+## Recognising cameras
+
+The app stores a random installation ID and remembers your chosen Chameleon using a code
+derived from its Bluetooth address. The same mount can be recognised across phones while
+that address remains stable. When the dashboard link is active, your Control Center receives
+the installation ID and, in Chameleon mode, the saved mount ID. It can save the binding and
+include derived aliases in recording metadata. Release the binding on the dashboard before
+switching devices. Holding **Connect gimbal** while disconnected lets you forget the mount.
 
 ## What the app stores on the phone
 
