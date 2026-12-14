@@ -19,7 +19,7 @@
 </p>
 
 > **Formerly "Chamelcon"** (and before that "Chameleon Stream"). Renamed to Matchday Camera
-> in 1.0 as part of Matchday (matchday.tv), next to the Matchday Control Center.
+> in 1.0 as part of Matchday ([matchcam.tv](https://matchcam.tv)), next to the Matchday Control Center.
 
 > **Unofficial.** Works with XbotGo Chameleon and XbotGo Falcon, but is not affiliated with,
 > endorsed by or sponsored by XbotGo. XbotGo, Chameleon and Falcon are trademarks of their
