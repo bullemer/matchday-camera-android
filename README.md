@@ -26,6 +26,26 @@
 > respective owners. Use it at your own risk; XbotGo support may not cover problems caused by
 > third-party apps.
 
+## Join the beta: testers wanted
+
+Matchday Camera is on its way into the Google Play Store. Before Google releases it, at least
+**12 people have to test it for 14 days**. A phone with Android 8 or newer is enough; a
+Chameleon or Falcon is welcome but not needed.
+
+1. Send the e-mail address of your Google account (the one your Play Store uses) to
+   **contact@navisense.de** with the subject "Matchday tester". If you saw the call in a
+   Facebook group, a message to the author of that post works just as well.
+2. You get a link back. Open it on your phone, tap **Become a tester** and install the app
+   from Google Play.
+3. Please stay signed up for the full 14 days and open the app a few times. A short recording
+   is a good first try: **Record only** needs no stream key.
+
+Tell us what did not work or was confusing in the
+[issues](https://github.com/bullemer/matchday-camera-android/issues), by e-mail or on Facebook. If you
+installed the APK from GitHub before, you may have to uninstall it first: the Play version can
+carry a different signature. Your e-mail address is used only for the tester list in the Play
+Console.
+
 <p align="center">
   <img src="docs/screenshots/falcon-self-stream.png" width="32%" alt="Falcon screen: Send to YouTube with the stream key, sent by the Falcon itself">
   <img src="docs/screenshots/falcon-score.png" width="32%" alt="Falcon screen: preview with the Falcon's scoreboard, Score tab with the match clock">
