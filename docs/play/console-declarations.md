@@ -9,14 +9,17 @@ Answers for the "App content" section. Keep in step with PRIVACY.md and the mani
     destinations the user configures (their own platform account, their own laptop, their own
     bucket, their own camera). Google's definition: data sent off the device *to a destination
     chosen by the user* that the developer cannot access is not "collected".
+  - Device identifiers: the app creates a random installation ID and, for a chosen Chameleon,
+    an ID derived from its Bluetooth address. Both are sent only to the user's own Matchday
+    Control Center while the dashboard link is on (a destination the user configures); the
+    developer never receives them, so "Device or other IDs" is not collected either.
   - Crash reports: kept on the device; sending is a user-initiated GitHub issue in the browser
     (user reviews the text) – not collected by the app.
 - Encrypted in transit: n/a (no collection). Account creation: none. Data deletion: n/a.
 
 ## Privacy policy
 
-https://github.com/bullemer/matchday-camera-android/blob/main/PRIVACY.md (live once `play-ready` is merged
-and pushed).
+https://github.com/bullemer/matchday-camera-android/blob/main/PRIVACY.md (public).
 
 ## App access
 

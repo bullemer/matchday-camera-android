@@ -19,12 +19,32 @@
 </p>
 
 > **Formerly "Chamelcon"** (and before that "Chameleon Stream"). Renamed to Matchday Camera
-> in 1.0 as part of Matchday (matchday.tv), next to the Matchday Control Center.
+> in 1.0 as part of Matchday ([matchcam.tv](https://matchcam.tv)), next to the Matchday Control Center.
 
 > **Unofficial.** Works with XbotGo Chameleon and XbotGo Falcon, but is not affiliated with,
 > endorsed by or sponsored by XbotGo. XbotGo, Chameleon and Falcon are trademarks of their
 > respective owners. Use it at your own risk; XbotGo support may not cover problems caused by
 > third-party apps.
+
+## Join the beta: testers wanted
+
+Matchday Camera is on its way into the Google Play Store. Before Google releases it, at least
+**12 people have to test it for 14 days**. A phone with Android 8 or newer is enough; a
+Chameleon or Falcon is welcome but not needed.
+
+1. Send the e-mail address of your Google account (the one your Play Store uses) to
+   **contact@navisense.de** with the subject "Matchday tester". If you saw the call in a
+   Facebook group, a message to the author of that post works just as well.
+2. You get a link back. Open it on your phone, tap **Become a tester** and install the app
+   from Google Play.
+3. Please stay signed up for the full 14 days and open the app a few times. A short recording
+   is a good first try: **Record only** needs no stream key.
+
+Tell us what did not work or was confusing in the
+[issues](https://github.com/bullemer/matchday-camera-android/issues), by e-mail or on Facebook. If you
+installed the APK from GitHub before, you may have to uninstall it first: the Play version can
+carry a different signature. Your e-mail address is used only for the tester list in the Play
+Console.
 
 <p align="center">
   <img src="docs/screenshots/falcon-self-stream.png" width="32%" alt="Falcon screen: Send to YouTube with the stream key, sent by the Falcon itself">
@@ -45,6 +65,14 @@
   (or the battery too cold), the Falcon screen shows a red banner and the phone a notification;
   both go away when the Falcon reports normal again. The Falcon sends warnings only, no
   temperature values. See [Features (XbotGo Falcon)](#features-xbotgo-falcon).
+
+## New in 1.0.1
+
+- **The Control Center recognises this phone and its Chameleon**: the phone sends a random
+  installation ID, and in Chameleon mode an ID derived from the gimbal, to your own Control
+  Center, so a camera slot stays bound to the same device. See [PRIVACY.md](PRIVACY.md).
+- **Chameleon remembered**: the gimbal you connected is used again; with several Chameleons
+  nearby the app asks which one. Hold **Connect gimbal** while disconnected to forget it.
 
 ## New in 1.0.0
 
