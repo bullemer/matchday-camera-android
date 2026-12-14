@@ -41,10 +41,11 @@ class CameraLink(
 ) {
     /** settings: JSON of mode/resolution/bitrate/latency changed in the app, or null (nothing new). */
     data class Snapshot(val zoom: Float?, val zoomMin: Float?, val zoomMax: Float?, val mode: String, val remoteZoom: Boolean,
-                        val settings: String? = null, val control: ControlState? = null)
+                        val settings: String? = null, val control: ControlState? = null, val mountId: String? = null)
 
     data class ControlState(val stream: String, val gimbal: String, val tracking: Boolean, val gimbalError: String?)
 
+    private val installationId = installationId(ctx)
     private val session = java.util.UUID.randomUUID().toString()
     // Both fields are written and reported on the main thread.
     private var lastAction = ""
@@ -101,6 +102,8 @@ class CameraLink(
                 knownTally = tally
                 main.post {
                     if (!running) return@post
+                    // A long poll can complete after the operator switches mounts.
+                    if (body.optString("mount_id") != snapshot().mountId.orEmpty()) return@post
                     delivered?.let(onSettingsDelivered)
                     if (zoom != null && !idleOnOldServer) onZoom(zoom)
                     if (changed && !idleOnOldServer) onDashboard(tally, config)
@@ -197,9 +200,11 @@ class CameraLink(
             s.zoomMin?.let { o.put("zoom_min", it.toDouble()) }
             s.zoomMax?.let { o.put("zoom_max", it.toDouble()) }
             o.put("mode", s.mode)
+            s.mountId?.let { o.put("mount_id", it) }
             o.put("remote_zoom", s.remoteZoom)
             s.settings?.let { o.put("settings", JSONObject(it)) }
         }
+        o.put("installation_id", installationId)
         o.put("app", "matchday-camera " + appVersion())
         // Long poll only once we know the current request number (first call answers at once).
         knownSeq?.let { o.put("wait", !legacyStandby || o.optString("stream") == "stopped"); o.put("zoom_seq", it) }
@@ -213,6 +218,11 @@ class CameraLink(
     } catch (e: Exception) { "?" }
 
     companion object {
+        fun installationId(ctx: Context): String = ctx.getSharedPreferences("camera_identity", Context.MODE_PRIVATE).run {
+            getString("installation", null) ?: java.util.UUID.randomUUID().toString().also {
+                edit().putString("installation", it).apply()
+            }
+        }
         const val TAG = "CameraLink"
         const val PORT = 5000
         const val RETRY_MS = 10_000L

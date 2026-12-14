@@ -333,7 +333,11 @@ Galaxy S25 Ultra with Android 16.
 
 1. **Close the XbotGo app.** The gimbal accepts only one Bluetooth connection.
 2. Mount the phone, switch the Chameleon on, open Matchday Camera.
-3. Tap **Connect gimbal**, choose the sport mode, then tap **Start tracking**.
+3. Tap **Connect gimbal**. The first time, the app takes the Chameleon it finds; when
+   several are in range it shows a list to choose from. Verify its movement, choose the
+   sport mode and tap **Start tracking**. Later scans only connect to that saved mount. To change it, release the rig on the
+   dashboard, disconnect and hold **Connect gimbal** to forget the saved selection.
+   Repeat setup if the Bluetooth address changes.
 4. **Live → Send to**: choose where the picture goes:
    - **Matchday Control Center (SRT)**: server address and camera slot (`cam1` to `cam6`), or
      paste a full `srt://…` link
@@ -346,6 +350,11 @@ Galaxy S25 Ultra with Android 16.
 
 Keep the phone plugged in for full matches. 1080p streaming plus tracking drains a battery
 quickly.
+
+For Control Center, compare the code by **Follow the Control Center** with the phone
+code in **Cams**. The mount code is in the title when you hold **Connect gimbal** (and in
+the list when several Chameleons are found). Once both match, click
+**Bind** on the camera card. A direct Falcon has its own assignment in Control Center.
 
 ### Falcon
 

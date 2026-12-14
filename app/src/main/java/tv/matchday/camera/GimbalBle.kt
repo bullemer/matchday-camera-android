@@ -39,6 +39,8 @@ class GimbalBle(private val ctx: Context, private val listener: Listener) {
         val CCCD: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
         const val NAME_PREFIX = "XbotGo"
         const val SCAN_TIMEOUT_MS = 15_000L
+        /** After the first Chameleon is seen: time for a second one to show up before choosing. */
+        const val CHOOSE_AFTER_MS = 3_000L
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -49,7 +51,77 @@ class GimbalBle(private val ctx: Context, private val listener: Listener) {
     private var reconnectAfterClose = false
     private val retryWrite = Runnable { pump() }
     private val parser = Protocol.Parser()
+    private val identity = ctx.getSharedPreferences("camera_identity", Context.MODE_PRIVATE)
+    val mountId: String? get() = identity.getString("chameleon", null)
+    private var chooser: android.app.AlertDialog? = null
+    private val candidates = linkedMapOf<String, Pair<String, BluetoothDevice>>()
+    private var choices: android.widget.ArrayAdapter<String>? = null
     private var scanning = false
+
+    fun forgetMount(): Boolean {
+        if (scanning || gatt != null || writes.closing) return false
+        identity.edit().remove("chameleon").apply()
+        return true
+    }
+
+    /** No gimbal showed up in time. Not while the operator is still choosing one. */
+    private val scanTimeout = Runnable {
+        // A Chameleon seen at the last moment is about to be taken or offered: leave that to decide.
+        if (scanning && chooser == null && (mountId != null || candidates.isEmpty())) {
+            stopScan()
+            listener.onState(State.DISCONNECTED, "gimbal not found (is the XbotGo app closed?)" +
+                if (mountId != null) " · hold Connect to forget the saved mount" else "")
+        }
+    }
+
+    /**
+     * No mount remembered yet: a moment after the first Chameleon was seen, take it when it is
+     * the only one (also when the Control Center asked for the connection and nobody holds the
+     * phone); ask only when there are several.
+     */
+    private val decide = Runnable {
+        if (!scanning || mountId != null || chooser != null) return@Runnable
+        val only = candidates.entries.singleOrNull()
+        if (only != null) {
+            identity.edit().putString("chameleon", only.key).apply()
+            select(only.value.first, only.value.second)
+        } else if (candidates.size > 1) chooseMount()
+    }
+
+    private fun chooseMount() {
+        if ((ctx as? android.app.Activity)?.let { it.isFinishing || it.isDestroyed } == true) {
+            cancelChoice()
+            return
+        }
+        val list = android.widget.ArrayAdapter<String>(ctx, android.R.layout.simple_list_item_1)
+        candidates.forEach { (id, entry) -> list.add("${entry.first} · ${id.take(8)}") }
+        choices = list
+        chooser = android.app.AlertDialog.Builder(ctx)
+            .setTitle("Several Chameleons found · choose one")
+            .setAdapter(list) { _, index ->
+                if (scanning) {
+                    val entry = candidates.entries.elementAt(index)
+                    val (name, device) = entry.value
+                    identity.edit().putString("chameleon", entry.key).apply()
+                    select(name, device)
+                }
+            }
+            .setNegativeButton("Cancel") { _, _ -> cancelChoice() }
+            .setOnCancelListener { cancelChoice() }
+            .show()
+    }
+
+    private fun cancelChoice() {
+        stopScan()
+        listener.onState(State.DISCONNECTED, "selection cancelled")
+    }
+
+    private fun select(name: String, device: BluetoothDevice) {
+        stopScan()
+        deviceName = name
+        connectTo(device)
+    }
+
     var deviceName: String = ""
         private set
 
@@ -69,17 +141,19 @@ class GimbalBle(private val ctx: Context, private val listener: Listener) {
         scanning = true
         val settings = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
         adapter.bluetoothLeScanner?.startScan(null, settings, scanCb)
-        main.postDelayed({
-            if (scanning) {
-                stopScan()
-                listener.onState(State.DISCONNECTED, "gimbal not found (is the XbotGo app closed?)")
-            }
-        }, SCAN_TIMEOUT_MS)
+        main.removeCallbacks(scanTimeout)   // one from an earlier, cancelled search must not end this one
+        main.postDelayed(scanTimeout, SCAN_TIMEOUT_MS)
     }
 
     private fun stopScan() {
         if (scanning) {
             scanning = false
+            main.removeCallbacks(scanTimeout)
+            main.removeCallbacks(decide)
+            chooser?.dismiss()
+            chooser = null
+            candidates.clear()
+            choices = null
             adapter?.bluetoothLeScanner?.stopScan(scanCb)
         }
     }
@@ -88,13 +162,21 @@ class GimbalBle(private val ctx: Context, private val listener: Listener) {
         override fun onScanResult(callbackType: Int, result: ScanResult) {
             val name = result.scanRecord?.deviceName ?: result.device.name ?: return
             if (!name.startsWith(NAME_PREFIX) || !scanning) return
-            stopScan()
-            deviceName = name
-            main.post { connectTo(result.device) }
+            val id = MountIdentity.id(result.device.address)
+            val bound = mountId
+            if (bound != null) {
+                if (MountIdentity.matches(bound, id)) select(name, result.device)
+                return
+            }
+            if (id !in candidates) {
+                if (candidates.isEmpty()) main.postDelayed(decide, CHOOSE_AFTER_MS)
+                candidates[id] = name to result.device
+                choices?.add("$name · ${id.take(8)}")
+            }
         }
 
         override fun onScanFailed(errorCode: Int) {
-            scanning = false
+            stopScan()
             listener.onState(State.DISCONNECTED, "scan failed ($errorCode)")
         }
     }

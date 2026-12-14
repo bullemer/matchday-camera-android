@@ -107,6 +107,7 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback {
         codec = findViewById(R.id.codec)
         reporterBox = findViewById(R.id.reporterBox)
         followDashboard = findViewById(R.id.followDashboard)
+        followDashboard.text = "${followDashboard.text} · ${CameraLink.installationId(this).take(8)}"
         ownAddress = OwnAddressLine(this, findViewById(R.id.ownIp))
         zoomRow = findViewById(R.id.zoomRow)
         zoomLabel = findViewById(R.id.zoomLabel)
