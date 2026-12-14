@@ -46,6 +46,14 @@
   both go away when the Falcon reports normal again. The Falcon sends warnings only, no
   temperature values. See [Features (XbotGo Falcon)](#features-xbotgo-falcon).
 
+## New in 1.0.1
+
+- **The Control Center recognises this phone and its Chameleon**: the phone sends a random
+  installation ID, and in Chameleon mode an ID derived from the gimbal, to your own Control
+  Center, so a camera slot stays bound to the same device. See [PRIVACY.md](PRIVACY.md).
+- **Chameleon remembered**: the gimbal you connected is used again; with several Chameleons
+  nearby the app asks which one. Hold **Connect gimbal** while disconnected to forget it.
+
 ## New in 1.0.0
 
 - **Finds the Matchday Control Center by itself**: on the Live tab the phone discovers a Control
